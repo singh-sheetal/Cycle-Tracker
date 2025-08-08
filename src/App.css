@@ -1,38 +1,539 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f5f7fa;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+  color: #2d3748;
+}
+
 .App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* Header */
+h1 {
+  text-align: center;
+  color: #1a202c;
+  margin-bottom: 40px;
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: -0.025em;
+}
+
+/* Top Row Grid - Status and Track Period */
+.top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Bottom Row Grid - History and Stats (when present) */
+.bottom-row {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* When stats exist, show 2 columns */
+.bottom-row.has-stats {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* When no stats, use single column for full width */
+.bottom-row.no-stats {
+  grid-template-columns: 1fr;
+}
+
+/* Full width for notes section */
+.full-width-card {
+  margin-top: 24px;
+}
+
+/* Card Base Styles */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  height: fit-content;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Current Status Card */
+.status-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.status-card h3 {
+  color: white;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.status-card p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Cycle Input Card */
+.cycle-input-card {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cycle-input-card h3 {
+  color: #2d3748;
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.cycle-input {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cycle-input input {
+  width: 100%;
+}
+
+.cycle-input button {
+  width: 100%;
+}
+
+/* Cycle History Card */
+.cycle-history-card {
+  min-height: 280px;
+}
+
+.cycle-history-card h3 {
+  color: #2d3748;
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.cycles-list {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.cycle-item {
+  background: #f7fafc;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+
+.cycle-item:hover {
+  background: #edf2f7;
+  transform: translateX(4px);
+}
+
+.cycle-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.cycle-length {
+  color: #667eea;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Statistics Card */
+.stats-card {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  text-align: center;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stats-card h3 {
+  color: white;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.stat-item {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Daily Notes Card */
+.notes-card {
+  padding: 32px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.notes-card h3 {
+  color: #2d3748;
+  margin-bottom: 28px;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+/* Search Section */
+.search-section {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.search-section h4 {
+  color: #4a5568;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.search-input {
   display: flex;
-  flex-direction: column;
+  gap: 16px;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin-bottom: 20px;
+}
+
+.search-input input {
+  flex: 1;
+}
+
+.search-results {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-top: 20px;
+}
+
+.search-results h5 {
+  margin-bottom: 16px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.search-result-item {
+  background: #f7fafc;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 3px solid #667eea;
+}
+
+.result-text {
+  flex: 1;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+/* Add Note Section */
+.add-note-section {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.add-note-section h4 {
+  color: #4a5568;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.add-note-form {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.add-note-form input[type="date"] {
+  min-width: 200px;
+}
+
+.add-note-form input[type="text"] {
+  flex: 1;
+}
+
+/* All Notes Section */
+.all-notes-section h4 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.notes-list {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.note-item {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all 0.2s ease;
+}
+
+.note-item:hover {
+  background: #edf2f7;
+  border-color: #667eea;
+  transform: translateY(-2px);
+}
+
+.note-content {
+  flex: 1;
+}
+
+.note-date {
+  background: #667eea;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.note-text {
+  color: #4a5568;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Form Elements */
+input[type="date"], input[type="text"] {
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+input[type="date"]:focus, input[type="text"]:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Buttons */
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.start-period-btn {
+  background: #48bb78;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.start-period-btn:hover:not(:disabled) {
+  background: #38a169;
+  transform: translateY(-1px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.end-period-btn {
+  background: #f56565;
+  color: white;
+}
+
+.end-period-btn:hover:not(:disabled) {
+  background: #e53e3e;
+  transform: translateY(-1px);
+}
+
+.search-btn {
+  background: #667eea;
+  color: white;
+  min-width: 100px;
+}
+
+.search-btn:hover:not(:disabled) {
+  background: #5a67d8;
+  transform: translateY(-1px);
+}
+
+.clear-btn {
+  background: #a0aec0;
+  color: white;
+  min-width: 80px;
+}
+
+.clear-btn:hover {
+  background: #718096;
+}
+
+.delete-note-btn {
+  background: #f56565;
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  min-width: 70px;
+}
+
+.delete-note-btn:hover {
+  background: #e53e3e;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: #e2e8f0 !important;
+  color: #a0aec0 !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Empty States */
+.no-data, .no-results {
+  text-align: center;
+  color: #718096;
+  font-style: italic;
+  padding: 40px 20px;
+  background: #f7fafc;
+  border-radius: 12px;
+  border: 2px dashed #e2e8f0;
+  margin: 20px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App {
+    padding: 20px 16px;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .top-row, .bottom-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .bottom-row.has-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .bottom-row.no-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .notes-card {
+    padding: 24px;
+  }
+  
+  .cycle-input, .search-input, .add-note-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-input input,
+  .add-note-form input,
+  .cycle-input input,
+  .search-input button,
+  .add-note-form button,
+  .cycle-input button {
+    width: 100%;
+  }
+  
+  .stats-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .search-result-item, .note-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .delete-note-btn {
+    align-self: flex-end;
   }
 }
